@@ -117,6 +117,7 @@ export const certificatesData = [
     date: "2026",
     category: "International Conference",
     credentialId: "ICGSTM-2026-PARTICIPANT",
+    pdfUrl: "/All Sertif/ICGSTM2026_Tasya Rismala.pdf",
     description: "5th International Conference on Green Sustainable Technology and Management, diselenggarakan oleh INTI International University.",
     badgeColor: "pink"
   },
@@ -128,6 +129,8 @@ export const certificatesData = [
     date: "27 September 2026",
     category: "IBM SkillsBuild",
     credentialId: "IBM-HACKTIV8-DATA-2026",
+    pdfUrl: "/All Sertif/SERTI IBM/Completion Certificate _ SkillsBuild (1).pdf",
+    image: "/All Sertif/SERTI IBM/serti.webp",
     description: "Sertifikasi fondasi pemrosesan dan analisis data dari IBM SkillsBuild berkolaborasi dengan Hacktiv8 Indonesia.",
     badgeColor: "lavender"
   },
@@ -138,6 +141,7 @@ export const certificatesData = [
     date: "2026",
     category: "IBM SkillsBuild",
     credentialId: "IBM-AI-AGENT-ANALYSIS",
+    pdfUrl: "/All Sertif/SERTI IBM/Completion Certificate _ SkillsBuild (2).pdf",
     description: "Pencapaian kompetensi dalam implementasi AI Agent untuk analisis data.",
     badgeColor: "lavender"
   },
@@ -148,6 +152,7 @@ export const certificatesData = [
     date: "2026",
     category: "IBM SkillsBuild",
     credentialId: "IBM-DATA-COMPLETION",
+    pdfUrl: "/All Sertif/SERTI IBM/Completion Certificate _ SkillsBuild (3).pdf",
     description: "Sertifikat kelulusan program pembelajaran Getting Started with Data.",
     badgeColor: "lavender"
   },
@@ -158,6 +163,7 @@ export const certificatesData = [
     date: "2026",
     category: "IBM SkillsBuild",
     credentialId: "IBM-GRANITE-CLASSIFY",
+    pdfUrl: "/All Sertif/SERTI IBM/IBMDesign20260928-20-8f5s3h.pdf",
     description: "Pelatihan klasifikasi data menggunakan model AI IBM Granite.",
     badgeColor: "lavender"
   },
@@ -168,6 +174,7 @@ export const certificatesData = [
     date: "2026",
     category: "IBM SkillsBuild",
     credentialId: "IBM-AI-AGENTS-POWER",
+    pdfUrl: "/All Sertif/SERTI IBM/Completion Certificate _ SkillsBuild (1).pdf",
     description: "Pelatihan mendalam tentang eksplorasi dan kapabilitas arsitektur AI Agents.",
     badgeColor: "lavender"
   },
@@ -178,7 +185,9 @@ export const certificatesData = [
     issuer: "Dicoding Academy",
     date: "27 Oktober 2025",
     category: "Dicoding Academy",
-    credentialId: "DICODING-AI-2025",
+    credentialId: "98XWOJDE9ZM3",
+    pdfUrl: "/All Sertif/Sertifikat Kompetensi - Dicoding Indonesia.pdf",
+    credentialUrl: "https://www.dicoding.com/certificates/98XWOJDE9ZM3",
     description: "Pemahaman konsep dasar Artificial Intelligence, machine learning, dan implementasi teknologi cerdas.",
     badgeColor: "mint"
   },
@@ -188,7 +197,9 @@ export const certificatesData = [
     issuer: "Dicoding Academy",
     date: "3 November 2025",
     category: "Dicoding Academy",
-    credentialId: "DICODING-AWS-GENAI-2025",
+    credentialId: "1OP8JEQJLPQK",
+    pdfUrl: "/All Sertif/Sertifikat Kompetensi - Dicoding Indonesia(1).pdf",
+    credentialUrl: "https://www.dicoding.com/certificates/1OP8JEQJLPQK",
     description: "Fondasi komputasi awan Amazon Web Services (AWS) serta eksplorasi Generative AI.",
     badgeColor: "mint"
   },
@@ -198,7 +209,9 @@ export const certificatesData = [
     issuer: "Dicoding Academy",
     date: "24 November 2025",
     category: "Dicoding Academy",
-    credentialId: "DICODING-JS-2025",
+    credentialId: "98XWOJDO9ZM3",
+    pdfUrl: "/All Sertif/Sertifikat Kompetensi - Dicoding Indonesia(2).pdf",
+    credentialUrl: "https://www.dicoding.com/certificates/98XWOJDO9ZM3",
     description: "Fondasi sintaksis JavaScript modern, struktur data, asynchronous programming, dan error handling.",
     badgeColor: "mint"
   },
@@ -208,7 +221,9 @@ export const certificatesData = [
     issuer: "Dicoding Academy",
     date: "8 Desember 2025",
     category: "Dicoding Academy",
-    credentialId: "DICODING-BE-2025",
+    credentialId: "ERZR2JR2QPYV",
+    pdfUrl: "/All Sertif/Sertifikat Kompetensi - Dicoding Indonesia(3).pdf",
+    credentialUrl: "https://www.dicoding.com/certificates/ERZR2JR2QPYV",
     description: "Pembangunan web server dan RESTful API menggunakan JavaScript dan Node.js.",
     badgeColor: "mint"
   }

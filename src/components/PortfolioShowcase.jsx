@@ -213,6 +213,18 @@ export default function PortfolioShowcase() {
                     className="w-full h-full bg-white/90 backdrop-blur-md rounded-3xl p-6 border border-cream-200 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
+                      {cert.image && (
+                        <div className="mb-4 rounded-2xl overflow-hidden border border-cream-200 bg-cream-50 h-40 relative group">
+                          <img
+                            src={cert.image}
+                            alt={cert.title}
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/20 to-transparent pointer-events-none" />
+                        </div>
+                      )}
+
                       <div className="flex items-start justify-between gap-3 mb-3">
                         <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-100 to-purple-100 text-purple-700 flex items-center justify-center border border-purple-200/50">
                           <Award className="w-5 h-5" />
@@ -242,21 +254,34 @@ export default function PortfolioShowcase() {
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-cream-200 flex items-center justify-between text-[11px] text-charcoal-muted">
-                      <span className="font-mono">ID: {cert.credentialId}</span>
+                    <div className="mt-5 pt-4 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-charcoal-muted">
+                      {cert.credentialUrl ? (
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono hover:text-pink-600 transition-colors underline decoration-dotted"
+                          title="Verifikasi kredensial online"
+                        >
+                          ID: {cert.credentialId}
+                        </a>
+                      ) : (
+                        <span className="font-mono">ID: {cert.credentialId}</span>
+                      )}
+                      
                       <div className="flex items-center gap-3">
                         <span className="text-emerald-600 font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Verified
                         </span>
                         <a
-                          href="https://drive.google.com/drive/folders/1qYL11AxABugYj3iY3esZeL40BFC8o1zY?usp=sharing"
+                          href={cert.pdfUrl || cert.credentialUrl || "https://drive.google.com/drive/folders/1qYL11AxABugYj3iY3esZeL40BFC8o1zY?usp=sharing"}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-pink-600 hover:text-pink-700 font-bold inline-flex items-center gap-1 transition-colors"
-                          title="Lihat dokumen sertifikat di Google Drive"
+                          className="text-pink-600 hover:text-pink-700 font-bold inline-flex items-center gap-1 transition-colors hover:underline"
+                          title="Buka dokumen sertifikat asli"
                         >
-                          <span>Buka Dokumen</span>
+                          <span>{cert.pdfUrl ? 'Lihat PDF' : 'Buka Dokumen'}</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
