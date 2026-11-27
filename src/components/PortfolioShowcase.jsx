@@ -83,15 +83,29 @@ export default function PortfolioShowcase() {
                 <div
                   className="w-full h-full bg-white/90 backdrop-blur-md rounded-3xl overflow-hidden border border-cream-200 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col group"
                 >
-                  {/* Project Image Banner */}
-                  <div className="relative h-52 sm:h-56 overflow-hidden bg-cream-100">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-bold text-charcoal border border-white/80 shadow-sm">
-                      {project.category}
+                  {/* Project Media Banner (Video or Image) */}
+                  <div className="relative h-52 sm:h-56 overflow-hidden bg-cream-100 flex items-center justify-center">
+                    {project.image.endsWith('.mp4') ? (
+                      <video
+                        src={project.image}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
+                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-bold text-charcoal border border-white/80 shadow-sm flex items-center gap-1.5">
+                      {project.image.endsWith('.mp4') && (
+                        <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
+                      )}
+                      <span>{project.category}</span>
                     </div>
                     <div className="absolute top-3 right-3 bg-charcoal/80 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-[11px] font-mono text-white">
                       {project.year}
@@ -167,52 +181,90 @@ export default function PortfolioShowcase() {
 
         {/* Tab 2: CERTIFICATES */}
         {activeTab === 'certificates' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in">
-            {certificatesData.map((cert, idx) => (
-              <Reveal key={cert.id} delay={Math.min((idx % 2) * 100, 200)} y={24} className="flex flex-col">
-                <div
-                  className="w-full h-full bg-white/90 backdrop-blur-md rounded-3xl p-6 border border-cream-200 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-100 to-purple-100 text-purple-700 flex items-center justify-center border border-purple-200/50">
-                        <Award className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-cream-100 text-charcoal-muted border border-cream-200">
-                        {cert.date}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base sm:text-lg font-bold font-heading text-charcoal leading-snug">
-                      {cert.title}
-                    </h3>
-                    
-                    <div className="flex items-center gap-1.5 text-xs text-charcoal-muted mt-1 font-medium">
-                      <Building className="w-3.5 h-3.5 text-pink-500" />
-                      <span>{cert.issuer}</span>
-                    </div>
-
-                    <p className="mt-3 text-xs text-charcoal-soft leading-relaxed">
-                      {cert.description}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-100">
-                        ✓ {cert.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-cream-200 flex items-center justify-between text-[11px] text-charcoal-muted">
-                    <span className="font-mono">ID: {cert.credentialId}</span>
-                    <span className="text-emerald-600 font-bold flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      Verified
-                    </span>
-                  </div>
+          <div className="animate-fade-in space-y-6">
+            {/* Google Drive Folder Banner */}
+            <div className="bg-gradient-to-r from-purple-50/90 via-pink-50/70 to-white/95 rounded-3xl p-5 sm:p-6 border border-purple-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-soft-sm">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-400 to-purple-500 text-white flex items-center justify-center font-bold shrink-0 shadow-soft-colored">
+                  <Award className="w-5 h-5" />
                 </div>
-              </Reveal>
-            ))}
+                <div>
+                  <h4 className="text-sm sm:text-base font-bold font-heading text-charcoal">Dokumen & Arsip Sertifikat Resmi</h4>
+                  <p className="text-xs text-charcoal-muted mt-0.5">
+                    Seluruh berkas sertifikat asli dan lisensi kompetensi dapat diakses & diunduh langsung via Google Drive.
+                  </p>
+                </div>
+              </div>
+              <a
+                href="https://drive.google.com/drive/folders/1qYL11AxABugYj3iY3esZeL40BFC8o1zY?usp=sharing"
+                target="_blank"
+                rel="noreferrer"
+                className="px-5 py-2.5 rounded-2xl bg-charcoal hover:bg-black text-white text-xs font-bold inline-flex items-center gap-2 transition-all shadow-soft shrink-0 cursor-pointer hover:scale-102 active:scale-98"
+              >
+                <span>Buka Google Drive</span>
+                <ExternalLink className="w-3.5 h-3.5 text-pink-300" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {certificatesData.map((cert, idx) => (
+                <Reveal key={cert.id} delay={Math.min((idx % 2) * 100, 200)} y={24} className="flex flex-col">
+                  <div
+                    className="w-full h-full bg-white/90 backdrop-blur-md rounded-3xl p-6 border border-cream-200 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-100 to-purple-100 text-purple-700 flex items-center justify-center border border-purple-200/50">
+                          <Award className="w-5 h-5" />
+                        </div>
+                        <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-cream-100 text-charcoal-muted border border-cream-200">
+                          {cert.date}
+                        </span>
+                      </div>
+
+                      <h3 className="text-base sm:text-lg font-bold font-heading text-charcoal leading-snug">
+                        {cert.title}
+                      </h3>
+                      
+                      <div className="flex items-center gap-1.5 text-xs text-charcoal-muted mt-1 font-medium">
+                        <Building className="w-3.5 h-3.5 text-pink-500" />
+                        <span>{cert.issuer}</span>
+                      </div>
+
+                      <p className="mt-3 text-xs text-charcoal-soft leading-relaxed">
+                        {cert.description}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-100">
+                          ✓ {cert.category}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-cream-200 flex items-center justify-between text-[11px] text-charcoal-muted">
+                      <span className="font-mono">ID: {cert.credentialId}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-emerald-600 font-bold flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          Verified
+                        </span>
+                        <a
+                          href="https://drive.google.com/drive/folders/1qYL11AxABugYj3iY3esZeL40BFC8o1zY?usp=sharing"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-pink-600 hover:text-pink-700 font-bold inline-flex items-center gap-1 transition-colors"
+                          title="Lihat dokumen sertifikat di Google Drive"
+                        >
+                          <span>Buka Dokumen</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         )}
 

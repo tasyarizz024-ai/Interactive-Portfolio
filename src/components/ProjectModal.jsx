@@ -54,13 +54,25 @@ export default function ProjectModal({ project, onClose }) {
           {project.subtitle}
         </p>
 
-        {/* Hero Image */}
-        <div className="mt-5 rounded-2xl overflow-hidden border border-cream-200 shadow-sm max-h-64">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover object-center"
-          />
+        {/* Hero Media (Image or Video) */}
+        <div className="mt-5 rounded-2xl overflow-hidden border border-cream-200 shadow-sm max-h-80 bg-cream-100/50 flex items-center justify-center">
+          {project.image.endsWith('.mp4') ? (
+            <video
+              src={project.image}
+              controls
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full max-h-80 object-cover object-center"
+            />
+          ) : (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover object-center"
+            />
+          )}
         </div>
 
         {/* Tech Tags */}
