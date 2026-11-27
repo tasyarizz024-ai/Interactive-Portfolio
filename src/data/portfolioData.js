@@ -86,7 +86,7 @@ export const projectsData = [
     category: "Team Project",
     year: "2024",
     role: "Frontend Developer",
-    image: "/projects/FitTrack.png",
+    image: "/projects/FitTrack.mp4",
     tags: ["Flutter", "Dart"],
     description: "Aplikasi mobile untuk mendukung pencatatan dan pemantauan aktivitas kebugaran pengguna.",
     github: "https://github.com/tasyarizz024-ai/personal-fitness-tracker",
