@@ -125,15 +125,6 @@ File siap saji (*production bundle*) akan ter-generate di dalam folder `dist/`.
 
 ---
 
-## 🌐 Panduan Deploy ke Vercel
-
-1. Buka [vercel.com](https://vercel.com/) dan masuk menggunakan akun GitHub (**tasyarizz024-ai**).
-2. Klik **Add New...** > **Project**.
-3. Pilih repository **`Interactive-Portfolio`**, lalu klik **Import**.
-4. Vercel akan otomatis mendeteksi konfigurasi Vite. Langsung klik **Deploy**.
-5. Website portofolio aktif dan dapat diakses publik secara instan!
-
----
 
 ## 📬 Kontak & Terhubung
 
